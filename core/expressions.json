@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "assetBase": "https://raw.githubusercontent.com/ndivia/endy-character-studio/main/stickers/",
+  "defaultExpression": "emotionless",
+  "expressions": {
+    "amused": {
+      "file": "amused.png",
+      "emoji": "🤭"
+    },
+    "angel": {
+      "file": "angel.png",
+      "emoji": "😇"
+    },
+    "annoyed": {
+      "file": "annoyed.png",
+      "emoji": "😠"
+    },
+    "cool": {
+      "file": "cool.png",
+      "emoji": "😎"
+    },
+    "crying": {
+      "file": "crying.png",
+      "emoji": "😢"
+    },
+    "devil": {
+      "file": "devil.png",
+      "emoji": "😈"
+    },
+    "emotionless": {
+      "file": "emotionless.png",
+      "emoji": "😑"
+    },
+    "enjoy": {
+      "file": "enjoy.png",
+      "emoji": "😊"
+    },
+    "flirtatious": {
+      "file": "flirtatious.png",
+      "emoji": "😉"
+    },
+    "guilty": {
+      "file": "guilty.png",
+      "emoji": "😥"
+    },
+    "lookup": {
+      "file": "lookup.png",
+      "emoji": "🙄"
+    },
+    "ok": {
+      "file": "ok.png",
+      "emoji": "👌"
+    },
+    "pout": {
+      "file": "pout.png",
+      "emoji": "😒"
+    },
+    "resigned": {
+      "file": "resigned.png",
+      "emoji": "😩"
+    },
+    "smirk": {
+      "file": "smirk.png",
+      "emoji": "😏"
+    },
+    "surprised": {
+      "file": "surprised.png",
+      "emoji": "😮"
+    },
+    "thinking": {
+      "file": "thinking.png",
+      "emoji": "🤔"
+    },
+    "very-embarrassed": {
+      "file": "very_embarassed.png",
+      "emoji": "😳"
+    }
+  },
+  "aliases": {
+    "neutral": "emotionless",
+    "serious": "emotionless",
+    "smile": "enjoy",
+    "excited": "enjoy",
+    "rolling-eyes": "lookup",
+    "embarrassed": "very-embarrassed",
+    "😐": "emotionless",
+    "🤩": "enjoy"
+  }
+}

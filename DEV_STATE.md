@@ -16,7 +16,7 @@ This file is the persistent handoff for development across conversations. It rec
 | Character Core 0.2.0 | Present; development draft, not a final character canon |
 | Character Core loader and prompt builder | Present as an independent ES module |
 | Character Core tests | Present; not rerun during this handoff |
-| Expression Engine | Planned; sticker mapping and independent module not yet implemented |
+| Expression Engine 0.1.0 | Standalone manifest, resolver and tests added; not yet integrated or browser-tested |
 | Conversation Engine | Not implemented; no AI provider selected |
 | Persistent memory and vision processing | Not implemented |
 
@@ -28,14 +28,17 @@ endy-companion/
 ├── DEV_STATE.md
 ├── index.html
 ├── core/
-│   └── character.json
+│   ├── character.json
+│   └── expressions.json
 ├── js/
-│   └── character-core.mjs
+│   ├── character-core.mjs
+│   └── expression-engine.mjs
 └── tests/
-    └── character-core.test.mjs
+    ├── character-core.test.mjs
+    └── expression-engine.test.mjs
 ```
 
-All files other than this handoff were confirmed in the main branch before this document was created. The core directory already exists. Do not recreate or overwrite existing files unnecessarily.
+The original source files were confirmed on main; the expression manifest, resolver and tests were added in the Expression Engine checkpoint. The core directory already exists. Do not recreate or overwrite existing files unnecessarily.
 
 ## 3. Established architecture and boundaries
 
@@ -69,21 +72,22 @@ The README reports testing with Node.js 22. Test coverage includes schema valida
 
 ## 5. Exact restart point
 
-Next development topic: **Expression Engine**.
+Next development topic: **Expression Engine validation and UI 0.1.1**.
 
-1. Inspect the existing sticker assets in [ENDY Character Studio](https://github.com/ndivia/endy-character-studio/tree/main/stickers). Verify the actual filenames and classify the expected 18 expressions before writing any mapping. Do not rename the source assets.
-2. Define `core/expressions.json` with verified mappings and a neutral fallback. The filename is planned, not present before this checkpoint. Confirm the schema and loading behavior before implementation.
-3. Implement and test a standalone Expression Engine. Keep emoji fallback and compatibility with the mock UI; confirm the integration approach against the existing expression controller.
+1. Confirm visual classification of the 18 assets in [ENDY Character Studio](https://github.com/ndivia/endy-character-studio/tree/main/stickers). Filenames were verified, but visual interpretation is provisional. No source assets were renamed.
+2. Run `node tests/expression-engine.test.mjs` and `node tests/character-core.test.mjs`. Review the manifest and confirm the provisional alias mapping.
+3. Integrate the standalone Expression Engine with the existing controller. On manifest load failure keep the current emoji UI; on individual image load failure show the resolved emoji. No inference from conversation text is implemented.
 4. Validate and publish UI 0.1.1 separately, preserving mobile behavior and the existing mock chat. Coordinate expression integration with this UI release.
 5. Integrate Character Core into the UI only after the standalone UI release is validated, following README guidance.
 6. Revisit the Conversation Engine, memory and AI provider selection later; do not assume any service or cost commitment.
 
-The nine existing Character Core expression identifiers are `smirk`, `thinking`, `smile`, `rolling-eyes`, `neutral`, `excited`, `embarrassed`, `amused`, and `serious`. The mapping between these identifiers and the sticker library still needs verification.
+The nine existing Character Core expression identifiers are `smirk`, `thinking`, `smile`, `rolling-eyes`, `neutral`, `excited`, `embarrassed`, `amused`, and `serious`. The new manifest maps all nine identifiers and their legacy emojis to available sticker filenames. Neutral/serious → emotionless; smile/excited → enjoy; rolling-eyes → lookup; embarrassed → very-embarrassed (original filename very_embarassed.png). These semantic choices are provisional.
 
 ## 6. Open issues
 
 - Recover any remaining design decisions from the preceding development conversation as needed; the full history was not available at this checkpoint.
-- Verify sticker availability, names and mapping.
+- Verify sticker visuals and mapping; all 18 filenames were confirmed. Check runtime image loading and fallback.
+- Language consistency: author reports responses approximately 75% English and 25% Italian. The main-branch mock UI contains fixed English responses, so the reported model output is not attributable to this code alone. Identify the actual model/provider before changing its instructions; future conversational replies should follow the user's language consistently unless explicitly asked otherwise.
 - Validate the Character Core draft with the author.
 - Rerun tests and check the UI on desktop and mobile before claiming a release.
 - Record the Companion extension in Master Architecture before integration.
@@ -98,3 +102,5 @@ When a development conversation reaches its length limit, start the next numbere
 ### Checkpoint log
 
 - **2026-12-04 — Companion 02:** recovered the repository state after the previous conversation reached its length limit. Confirmed UI 0.1.0 and Character Core 0.2.0 draft files on main. Created this handoff; no application code changes or fresh test execution.
+
+- **2026-12-04 — Expression Engine 0.1.0:** verified 18 sticker filenames; added versioned manifest, independent resolver and test suite. External assets reference the Character Studio main branch; no images copied or renamed. Semantic mapping based on filenames, not visual inspection. No application UI changes; Node tests not yet executed at this checkpoint.
