@@ -16,7 +16,7 @@ This file is the persistent handoff for development across conversations. It rec
 | Character Core loader and prompt builder | Present as an independent ES module |
 | Character Core tests | PASS on Node.js 22.16.0, 2026-12-04 |
 | Expression Engine 0.1.0 | Standalone manifest, resolver and tests added; tests PASS on Node.js 22.16.0; integrated in UI 0.1.1; browser validation pending |
-| Conversation Engine | Not implemented; no AI provider selected |
+| Conversation Engine 0.1.0 | Standalone prototype with bounded session context and structured response parsing; Perchance bridge adapter and separate diagnostic page; live validation pending |
 | Persistent memory and vision processing | Not implemented |
 
 ## 2. Verified repository structure
@@ -26,17 +26,21 @@ endy-companion/
 ├── README.md
 ├── DEV_STATE.md
 ├── index.html
+├── conversation-test.html
 ├── core/
 │   ├── character.json
 │   └── expressions.json
 ├── js/
 │   ├── character-core.mjs
 │   ├── expression-engine.mjs
-│   └── expression-view.mjs
+│   ├── expression-view.mjs
+│   ├── conversation-engine.mjs
+│   └── perchance-provider.mjs
 └── tests/
     ├── character-core.test.mjs
     ├── expression-engine.test.mjs
-    └── expression-view.test.mjs
+    ├── expression-view.test.mjs
+    └── conversation-engine.test.mjs
 ```
 
 The original source files were confirmed on main; the expression manifest, resolver and tests were added in the Expression Engine checkpoint. The core directory already exists. Do not recreate or overwrite existing files unnecessarily.
@@ -73,7 +77,7 @@ The README reports testing with Node.js 22. Test coverage includes schema valida
 
 ## 5. Exact restart point
 
-Next development topic: **UI 0.1.2 browser validation**.
+Next development topic: **Conversation Engine 0.1.0 live bridge validation**.
 
 1. Confirm visual classification of the 18 assets in [ENDY Character Studio](https://github.com/ndivia/endy-character-studio/tree/main/stickers). Filenames were verified, but visual interpretation is provisional. No source assets were renamed.
 2. Both `node tests/expression-engine.test.mjs` and `node tests/character-core.test.mjs` passed. Review the manifest and confirm the provisional alias mapping.
@@ -111,3 +115,5 @@ When a development conversation reaches its length limit, start the next numbere
 - **2026-12-04 — UI 0.1.1:** integrated the Expression Engine into the bar and panel avatars via asynchronous dynamic imports. Added a standalone DOM adapter and test suite; retained original demo English text, controls and viewport logic. Module/manifest failure preserves original emoji; failed image loads preserve mapped emoji; stale image events cannot replace a newer expression. No Character Core integration, provider selection, memory changes or asset renaming. Local Node.js 22.16.0 adapter test passed with a DOM double; Git blob hashes will be checked against the tested copies (adapter 8f93b38baa07c8d390de0163753bf4fc992ecd1f, test 9d1f2b97ecb6b414aa02d912b7301e0407ceb31e). Real-browser and deployment validation remain pending.
 
 - **2026-12-04 — UI 0.1.2:** author confirmed stickers are visible but too small and demo replies are English-only. Increased bar sticker to 56px and panel sticker to up to 112px desktop / 96px mobile, removed circular masking, adjusted available panel height and added Italian/English localization with browser-locale default and local override. Existing chat history remains unchanged. No AI, Character Core integration or new provider. Translation key parity checked; inline JavaScript syntax check: PASS. Live rendering and mobile keyboard layout still need validation.
+
+- **2026-12-04 — Conversation Engine 0.1.0:** author accepted UI 0.1.2 sticker size as usable (visual refinements remain) and confirmed Italian mock replies. Added a standalone conversation engine using Character Core, up to 8 successful user/assistant turns in RAM with a 10,000-character instruction cap, JSON parsing, explicit/auto language instructions and expression fallback. Added a Perchance adapter based on the Vision Bridge client protocol, origin/source/session/request-ID checks, timeouts, one request at a time, rejection of explicitly marked mock responses, no automatic retries. Added separate `conversation-test.html`; main UI and Vision Studio are unchanged. Test suite authored; execution and real Perchance connection not yet verified. Live test: open the diagnostic page, connect via explicit popup, activate the bridge, send an Italian greeting and follow-up, verify relevance, language, expression and elapsed time. Bridge compatibility with Companion origin and actual provider availability remain open. No credentials, persistent conversation storage or paid API commitment.

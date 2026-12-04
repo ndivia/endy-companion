@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENDY — Conversation Engine 0.1.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#13171e;color:#e6ebf2;font:16px system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font-size:22px}
+header{display:flex;align-items:center;gap:14px}#avatar{width:112px;height:112px;flex-shrink:0;display:grid;place-items:center;font-size:44px}
+#avatar img{width:100%;height:100%;object-fit:contain}[hidden]{display:none!important}
+button,select,input{font:inherit;background:#253142;color:inherit;border:1px solid #536278;border-radius:8px;padding:10px}
+button:disabled,input:disabled{opacity:.5}#controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#chat{height:clamp(160px,42dvh,420px);overflow:auto;background:#1c232e;border-radius:12px;padding:12px}
+#chat p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}
+form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1}
+small{color:#b6c4d6}#status{overflow-wrap:anywhere}
+</style></head><body><main>
+<header><div id="avatar" aria-hidden="true">😏</div><div><h1>ENDY — Conversation test</h1><p id="status" role="status">Caricamento moduli…</p></div></header>
+<p><small>Prototipo separato dalla UI principale. I messaggi e il contesto della sessione saranno inviati a Perchance quando premi Invia. Non inserire dati riservati. Nessuna memoria persistente.</small></p>
+<div id="controls"><button id="connect" disabled>Connetti Perchance</button><button id="disconnect" disabled>Disconnetti</button><button id="clear" disabled>Nuova conversazione</button>
+<label>Lingua <select id="lang"><option value="auto">Auto</option><option value="it">Italiano</option><option value="en">English</option></select></label></div>
+<div id="chat" role="log" aria-live="polite"></div>
+<form><input id="message" aria-label="Messaggio per Endy" maxlength="1500" autocomplete="off" disabled><button id="send" disabled>Invia</button></form>
+<p><small>Apri il bridge e premi “Attiva popup” nella finestra Perchance. Mantienila aperta. Non vengono mostrate risposte simulate.</small></p>
+<p><a style="color:#91b9e8" href="./">Torna alla UI dimostrativa</a></p>
+<script type="module">
+const $=id=>document.getElementById(id);
+let engine,provider,manifest,resolveExpression,renderAvatar,connecting=false,previousConnection=false;
+const status=text=>{$('status').textContent=text};
+function refresh(){
+  const busy=!!engine?.busy,connected=!!provider?.connected;
+  $('connect').disabled=!engine||connecting||connected||busy;
+  $('disconnect').disabled=!provider||(!connecting&&!connected&&!busy);
+  $('clear').disabled=!engine||busy;
+  $('message').disabled=!connected||busy;
+  $('send').disabled=!connected||busy;
+}
+function append(role,text){const p=document.createElement('p');p.textContent=role+': '+text;$('chat').append(p);$('chat').scrollTop=$('chat').scrollHeight}
+function expression(id){if(manifest&&resolveExpression&&renderAvatar)renderAvatar($('avatar'),resolveExpression(manifest,id))}
+try{
+  const [core,expressions,view,conversation,transport]=await Promise.all([
+    import('./js/character-core.mjs'),import('./js/expression-engine.mjs'),import('./js/expression-view.mjs'),
+    import('./js/conversation-engine.mjs'),import('./js/perchance-provider.mjs')]);
+  const character=await core.loadCharacter();
+  manifest=await expressions.loadExpressions();resolveExpression=expressions.resolveExpression;renderAvatar=view.renderAvatar;
+  provider=new transport.PerchanceProvider();engine=new conversation.ConversationEngine({character,manifest,provider});
+  expression('smirk');status('Pronto. Connetti Perchance per iniziare.');refresh();
+}catch(error){status('Caricamento non riuscito: '+error.message)}
+$('connect').addEventListener('click',async()=>{
+  connecting=true;refresh();status('Apri il bridge e premi Attiva popup.');
+  try{await provider.connect();previousConnection=true;status('Bridge connesso. Puoi scrivere a Endy.')}
+  catch(error){status(error.message)}
+  finally{connecting=false;refresh();if(provider.connected)$('message').focus()}
+});
+$('disconnect').addEventListener('click',()=>{provider.disconnect();previousConnection=false;status('Disconnesso.');refresh()});
+$('clear').addEventListener('click',()=>{engine.clear();$('chat').replaceChildren();expression('smirk')});
+document.querySelector('form').addEventListener('submit',async e=>{
+  e.preventDefault();const text=$('message').value.trim();
+  if(!text||!provider?.connected||engine.busy)return;
+  append('Tu',text);$('message').value='';expression('thinking');status('Endy sta elaborando…');const start=performance.now();
+  try{const pending=engine.send(text,{language:$('lang').value});refresh();
+    const result=await pending;append('Endy',result.reply);expression(result.expression);
+    status('Risposta ricevuta · '+((performance.now()-start)/1000).toFixed(1)+' s · '+result.language);
+  }catch(error){expression('emotionless');status('Risposta non ricevuta: '+error.message);$('message').value=text}
+  finally{refresh();if(provider.connected)$('message').focus()}
+});
+const interval=setInterval(()=>{
+  if(previousConnection&&!provider?.connected){previousConnection=false;if(!engine?.busy)status('Bridge disconnesso. Riconnetti per continuare.')}
+  refresh()
+},1000);
+window.addEventListener('pagehide',()=>{clearInterval(interval);provider?.dispose()},{once:true});
+</script></main></body></html>
