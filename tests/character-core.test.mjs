@@ -1,0 +1,15 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {validateCharacter, loadCharacter, buildSystemPrompt} from '../js/character-core.mjs';
+const c = JSON.parse(await readFile(new URL('../core/character.json',import.meta.url),'utf8'));
+assert.equal(validateCharacter(c),c);
+assert.throws(()=>validateCharacter({...c,schemaVersion:9}));
+assert.throws(()=>validateCharacter({...c,behavior:{...c.behavior,rules:[]}}));
+assert.equal((await loadCharacter('test',async()=>({ok:true,json:async()=>c}))).identity.name,'Endy');
+await assert.rejects(loadCharacter('test',async()=>({ok:false,status:404})),/404/);
+const prompt=buildSystemPrompt(c);
+assert.match(prompt,/Endy/); assert.match(prompt,/Perchance/); assert.doesNotMatch(prompt,/Verified extra fingers/);
+assert.match(buildSystemPrompt(c,{examples:true}),/Verified extra fingers/);
+assert.doesNotMatch(prompt,/Honey-blonde/);
+console.log('PASS: schema, invalid input, loader success/failure, concise prompt, optional examples, visual canon omission.');
+console.log('Default prompt:',prompt.length,'characters.');
