@@ -6,7 +6,7 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>ENDY Companion — v0.1.0</title>
+<title>ENDY Companion — v0.1.1</title>
 
 <style>
 :root {
@@ -137,6 +137,17 @@ textarea:focus-visible {
     border-radius: 50%;
     background: #35455c;
     font-size: 23px;
+}
+
+.avatar > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: inherit;
+    pointer-events: none;
 }
 
 .bar-info {
@@ -458,15 +469,56 @@ document.addEventListener("keydown", event => {
 
 /* EXPRESSION CONTROLLER */
 
-function setExpression(expression, status) {
-    document.querySelector("#bar-avatar").textContent =
-        expression;
+const avatars = [
+    document.querySelector("#bar-avatar"),
+    document.querySelector("#panel-avatar")
+];
+let currentExpression = "😏";
+let expressionRenderer = null;
 
-    document.querySelector("#panel-avatar").textContent =
-        expression;
+function paintExpression() {
+    if (expressionRenderer) {
+        try {
+            expressionRenderer(currentExpression);
+            return;
+        } catch (error) {
+            expressionRenderer = null;
+            console.warn("ENDY: expression renderer unavailable", error);
+        }
+    }
+
+    // Preserve the original demo emoji if the module or manifest fails.
+    for (const avatar of avatars) avatar.textContent = currentExpression;
+}
+
+function setExpression(expression, status) {
+    currentExpression = expression;
+    paintExpression();
 
     document.querySelector("#endy-status").textContent =
         status;
+}
+
+async function initializeExpressions() {
+    try {
+        const [engine, view] = await Promise.all([
+            import("./js/expression-engine.mjs"),
+            import("./js/expression-view.mjs")
+        ]);
+        const manifest = await engine.loadExpressions();
+
+        expressionRenderer = requested => {
+            const resolved = engine.resolveExpression(manifest, requested);
+            for (const avatar of avatars) view.renderAvatar(avatar, resolved);
+        };
+
+        // Read the latest state, not the state at the start of loading.
+        paintExpression();
+    } catch (error) {
+        expressionRenderer = null;
+        paintExpression();
+        console.warn("ENDY: using emoji fallback", error);
+    }
 }
 
 /* MESSAGE CONTROLLER */
@@ -613,6 +665,8 @@ addMessage(
     "endy",
     "Welcome to my studio. Try not to embarrass us."
 );
+
+void initializeExpressions();
 </script>
 
 </body>

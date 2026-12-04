@@ -11,12 +11,11 @@ This file is the persistent handoff for development across conversations. It rec
 
 | Component | State |
 | --- | --- |
-| Companion UI 0.1.0 | Present in index.html; simulated studio and mock chat with emoji expressions |
-| UI 0.1.1 | Planned; validate and publish independently before Character Core integration, as specified by README |
+| Companion UI 0.1.1 | Source integration committed; sticker rendering in both avatars, emoji fallback, existing simulated studio and mock chat; browser and deployment validation pending |
 | Character Core 0.2.0 | Present; development draft, not a final character canon |
 | Character Core loader and prompt builder | Present as an independent ES module |
 | Character Core tests | PASS on Node.js 22.16.0, 2026-12-04 |
-| Expression Engine 0.1.0 | Standalone manifest, resolver and tests added; tests PASS on Node.js 22.16.0; not yet integrated or browser-tested |
+| Expression Engine 0.1.0 | Standalone manifest, resolver and tests added; tests PASS on Node.js 22.16.0; integrated in UI 0.1.1; browser validation pending |
 | Conversation Engine | Not implemented; no AI provider selected |
 | Persistent memory and vision processing | Not implemented |
 
@@ -32,10 +31,12 @@ endy-companion/
 │   └── expressions.json
 ├── js/
 │   ├── character-core.mjs
-│   └── expression-engine.mjs
+│   ├── expression-engine.mjs
+│   └── expression-view.mjs
 └── tests/
     ├── character-core.test.mjs
-    └── expression-engine.test.mjs
+    ├── expression-engine.test.mjs
+    └── expression-view.test.mjs
 ```
 
 The original source files were confirmed on main; the expression manifest, resolver and tests were added in the Expression Engine checkpoint. The core directory already exists. Do not recreate or overwrite existing files unnecessarily.
@@ -72,12 +73,12 @@ The README reports testing with Node.js 22. Test coverage includes schema valida
 
 ## 5. Exact restart point
 
-Next development topic: **Expression Engine validation and UI 0.1.1**.
+Next development topic: **UI 0.1.1 browser validation**.
 
 1. Confirm visual classification of the 18 assets in [ENDY Character Studio](https://github.com/ndivia/endy-character-studio/tree/main/stickers). Filenames were verified, but visual interpretation is provisional. No source assets were renamed.
 2. Both `node tests/expression-engine.test.mjs` and `node tests/character-core.test.mjs` passed. Review the manifest and confirm the provisional alias mapping.
-3. Integrate the standalone Expression Engine with the existing controller. On manifest load failure keep the current emoji UI; on individual image load failure show the resolved emoji. No inference from conversation text is implemented.
-4. Validate and publish UI 0.1.1 separately, preserving mobile behavior and the existing mock chat. Coordinate expression integration with this UI release.
+3. Expression Engine source integration is complete. Module/manifest failure preserves the original emoji UI; individual image failure preserves the resolved emoji. No inference from conversation text is implemented.
+4. Validate UI 0.1.1 in a real browser: open/close/pin, chat and review cycles, synchronized avatars, keyboard/mobile layout, blocked sticker requests and blocked manifest. Confirm the deployment before treating UI 0.1.1 as validated.
 5. Integrate Character Core into the UI only after the standalone UI release is validated, following README guidance.
 6. Revisit the Conversation Engine, memory and AI provider selection later; do not assume any service or cost commitment.
 
@@ -86,8 +87,8 @@ The nine existing Character Core expression identifiers are `smirk`, `thinking`,
 ## 6. Open issues
 
 - Recover any remaining design decisions from the preceding development conversation as needed; the full history was not available at this checkpoint.
-- Verify sticker visuals and mapping; all 18 filenames were confirmed. Check runtime image loading and fallback.
-- Language consistency: author reports responses approximately 75% English and 25% Italian. The main-branch mock UI contains fixed English responses, so the reported model output is not attributable to this code alone. Identify the actual model/provider before changing its instructions; future conversational replies should follow the user's language consistently unless explicitly asked otherwise.
+- Verify sticker visuals and mapping; all 18 filenames were confirmed. Check real runtime image loading and fallback; the current demo exercises a subset.
+- Language consistency: author reports responses approximately 75% English and 25% Italian. The main-branch mock UI still contains fixed English responses, so the reported model output is not attributable to this code alone. Identify the actual model/provider before changing its instructions; future conversational replies should follow the user's language consistently unless explicitly asked otherwise.
 - Validate the Character Core draft with the author.
 - Rerun tests after further changes and check the UI on desktop and mobile before claiming a release.
 - Record the Companion extension in Master Architecture before integration.
@@ -106,3 +107,5 @@ When a development conversation reaches its length limit, start the next numbere
 - **2026-12-04 — Expression Engine 0.1.0:** verified 18 sticker filenames; added versioned manifest, independent resolver and test suite. External assets reference the Character Studio main branch; no images copied or renamed. Semantic mapping based on filenames, not visual inspection. No application UI changes; Node tests not yet executed at this checkpoint.
 
 - **2026-12-04 — Test verification:** both standalone Node suites passed using local copies with Git blob hashes identical to the six committed files. Direct network access from the test runtime was unavailable; live image retrieval and browser integration were not tested.
+
+- **2026-12-04 — UI 0.1.1:** integrated the Expression Engine into the bar and panel avatars via asynchronous dynamic imports. Added a standalone DOM adapter and test suite; retained original demo English text, controls and viewport logic. Module/manifest failure preserves original emoji; failed image loads preserve mapped emoji; stale image events cannot replace a newer expression. No Character Core integration, provider selection, memory changes or asset renaming. Local Node.js 22.16.0 adapter test passed with a DOM double; Git blob hashes will be checked against the tested copies (adapter 8f93b38baa07c8d390de0163753bf4fc992ecd1f, test 9d1f2b97ecb6b414aa02d912b7301e0407ceb31e). Real-browser and deployment validation remain pending.

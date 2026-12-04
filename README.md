@@ -1,8 +1,8 @@
-# ENDY Companion — Character Core 0.2.0 (development draft)
+# ENDY Companion — UI 0.1.1 / Character Core 0.2.0 (development draft)
 
-Independent module for the future Conversation Engine. Not a complete UI release. First validate and publish UI 0.1.1 separately.
+UI 0.1.1 integrates the standalone Expression Engine with the existing mock chat. Browser and deployment validation are pending. Character Core remains an independent development draft for the future Conversation Engine and must not be integrated until the UI is validated.
 
-Copy `core/`, `js/` and optionally `tests/` to the root of `endy-companion`. Do not replace the existing index.html with this package. The core file contains public fictional character data only. Private memories must be stored separately. No API credentials, model calls, or personal data belong here.
+The modules and test files are already in the repository. Serve the repository root over HTTP. The core file contains public fictional character data only. Private memories must be stored separately. No API credentials, model calls, or personal data belong here.
 
 - `core/character.json`: identity, preferences, personality, behavior, evolution boundary, example tone and expression identifiers.
 - `js/character-core.mjs`: schema checks, HTTP loader and system prompt builder. Invalid data fails explicitly; a future UI should catch the failure without affecting the generator.
@@ -17,3 +17,13 @@ const systemPrompt = buildSystemPrompt(character);
 ```
 
 Serve via HTTP (GitHub Pages or a local server), not file:// for the fetch loader. The current mock chat is unchanged. No AI provider is selected, no memory or vision processing is implemented, and example dialogue is not a response engine. The default prompt excludes visual appearance, examples and expression data to reduce context size. Include examples only if testing indicates they improve tone. Personality traits and artistic tastes are preliminary; validate with the author before fixing the character canon. The architecture document's six core creative applications remain independent; Companion is proposed as an optional transversal appendage, not a seventh mandatory creative application. Report this extension to Master Architecture before integration.
+
+## Expression UI 0.1.1
+
+- `core/expressions.json`: 18 available sticker filenames and legacy emoji aliases.
+- `js/expression-engine.mjs`: manifest loader, validation and resolver.
+- `js/expression-view.mjs`: DOM adapter for displaying stickers with emoji fallback, ignoring stale load/error events.
+- `index.html`: non-blocking initialization; bar and panel share the latest expression. Failed module/manifest loading leaves the original emoji UI operational. Individual image failure preserves its mapped emoji.
+- `tests/expression-view.test.mjs`: run `node tests/expression-view.test.mjs` to test the adapter with a DOM double.
+
+Manual browser checks: open/close/pin the panel; cycle chat replies and demo reviews; confirm both avatars update; test narrow viewport and mobile keyboard; block remote sticker requests and verify fallback; block the manifest and verify the original emoji UI and demo controls. The 18 sticker assets are external to this repository; the mock UI exercises a subset of expressions. Demo texts remain fixed English; this is not a language-controller or AI release.
