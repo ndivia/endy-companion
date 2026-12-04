@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {validateRecord,parseBackup} from '../js/memory-store.mjs';
+import {terms,retrieve,assembleContext} from '../js/context-engine.mjs';
+const records=[{id:'boss',session:'old',created:1,user:'Il mio suggeritore è Boss',assistant:'Il gatto?',language:'it',status:'complete'},...Array.from({length:60},(_,i)=>({id:'r'+i,session:'new',created:i+2,user:'Cinema '+i,assistant:'Film '.repeat(60),language:'it',status:'complete'}))];
+assert.equal(retrieve(records,'suggeritore')[0].id,'boss');
+const context=assembleContext({systemPrompt:'Endy',rules:'JSON',message:'Il mio suggeritore?',records,session:'new',budget:1500});
+assert.ok(context.recalledIds.includes('boss'));assert.ok(context.instruction.length<=1500);assert.equal(records.length,61);
+assert.equal(parseBackup(JSON.stringify({format:'endy-memory-v1',records})).length,61);
+assert.throws(()=>parseBackup('{"format":"endy-memory-v1","records":[{}]}'));
+assert.throws(()=>assembleContext({systemPrompt:'Endy',rules:'JSON',message:'x'.repeat(1500),records,session:'new',budget:100}));
+console.log('PASS: distant lexical recall, context budget, archive preserved, backup validation.');
