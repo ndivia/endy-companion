@@ -1,6 +1,6 @@
-# ENDY Companion — UI 0.1.2 / Character Core 0.2.0 (development draft)
+# ENDY Companion — UI 0.1.2 / Character Core 0.3.0 (development draft)
 
-UI 0.1.2 builds on UI 0.1.1, which integrates the standalone Expression Engine with the existing mock chat. Browser and deployment validation are pending. Character Core remains an independent development draft for the future Conversation Engine and must not be integrated until the UI is validated.
+UI 0.1.2 builds on UI 0.1.1, which integrates the standalone Expression Engine with the existing mock chat. Main UI remains a mock; the separate Conversation Engine diagnostic page has passed initial live conversation tests reported by the author. Character Core 0.3.0 is a personality revision for controlled testing.
 
 The modules and test files are already in the repository. Serve the repository root over HTTP. The core file contains public fictional character data only. Private memories must be stored separately. No API credentials, model calls, or personal data belong here.
 
@@ -16,7 +16,7 @@ const character = await loadCharacter();
 const systemPrompt = buildSystemPrompt(character);
 ```
 
-Serve via HTTP (GitHub Pages or a local server), not file:// for the fetch loader. The current mock chat is unchanged. No AI provider is selected, no memory or vision processing is implemented, and example dialogue is not a response engine. The default prompt excludes visual appearance, examples and expression data to reduce context size. Include examples only if testing indicates they improve tone. Personality traits and artistic tastes are preliminary; validate with the author before fixing the character canon. The architecture document's six core creative applications remain independent; Companion is proposed as an optional transversal appendage, not a seventh mandatory creative application. Report this extension to Master Architecture before integration.
+Serve via HTTP (GitHub Pages or a local server), not file:// for the fetch loader. The current mock chat is unchanged. The separate diagnostic page uses an experimental Perchance bridge adapter. No persistent memory or vision processing is implemented in Companion; example dialogue is not a response engine. The default prompt excludes visual appearance, examples and expression data to reduce context size. Include examples only if testing indicates they improve tone. Personality traits and artistic tastes are preliminary; validate with the author before fixing the character canon. The architecture document's six core creative applications remain independent; Companion is proposed as an optional transversal appendage, not a seventh mandatory creative application. Report this extension to Master Architecture before integration.
 
 ## Expression UI 0.1.1
 
@@ -31,3 +31,7 @@ Manual browser checks: open/close/pin the panel; cycle chat replies and demo rev
 ## UI 0.1.2
 
 Larger unmasked stickers (56px bar, up to 112px panel desktop and 96px mobile, compact with reduced viewport height). Bottom bar and panel viewport calculations account for the increased height. Demo language defaults to Italian for an Italian browser locale and English otherwise, with an explicit Auto/Italiano/English selector and locally saved override. All new demo replies, status and demo labels use that selection; existing chat history is not translated. This does not detect message language or call an AI model. Browser and mobile validation pending.
+
+## Character Core 0.3.0 — Personality & Social Dynamics
+
+Preserves identity, visual canon, preferences, expression IDs and evolution boundaries. Separates personal and professional register, permits very short reactions, uses context-sensitive warmth and humor, and declines romantic dates without discouraging harmless mutual banter. No retention tactics, fabricated relationships or mandatory follow-up questions. Examples remain optional and excluded from the default prompt. Lore and relationships remain future modules. Test via [conversation-test.html](https://ndivia.github.io/endy-companion/conversation-test.html) after deployment and reload; start a fresh session to avoid carrying old personality responses into the comparison. Language consistency remains an open engine issue.
