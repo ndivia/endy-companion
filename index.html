@@ -6,7 +6,7 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>ENDY Companion — v0.1.1</title>
+<title>ENDY Companion — v0.1.2</title>
 
 <style>
 :root {
@@ -18,7 +18,7 @@
     --accent: #91b9e8;
     --text: #e6ebf2;
     --muted: #9da9b9;
-    --bar-height: 48px;
+    --bar-height: 68px;
     --keyboard-offset: 0px;
     --viewport-height: 100dvh;
 }
@@ -131,12 +131,12 @@ textarea:focus-visible {
 .avatar {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 56px;
+    height: 56px;
     flex-shrink: 0;
-    border-radius: 50%;
-    background: #35455c;
-    font-size: 23px;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 32px;
 }
 
 .avatar > img {
@@ -146,7 +146,7 @@ textarea:focus-visible {
     min-width: 0;
     min-height: 0;
     object-fit: contain;
-    border-radius: inherit;
+    border-radius: 0;
     pointer-events: none;
 }
 
@@ -174,7 +174,7 @@ textarea:focus-visible {
     width: min(440px, 100%);
     height: min(
         560px,
-        calc(var(--viewport-height) - 80px)
+        calc(var(--viewport-height) - var(--bar-height) - env(safe-area-inset-bottom) - 8px)
     );
     max-height: 80dvh;
     margin-left: auto;
@@ -196,14 +196,29 @@ textarea:focus-visible {
 }
 
 .panel-header .avatar {
-    width: 52px;
-    height: 52px;
-    font-size: 32px;
+    width: clamp(72px, calc(var(--viewport-height) * .23), 112px);
+    height: clamp(72px, calc(var(--viewport-height) * .23), 112px);
+    font-size: 44px;
 }
 
 .header-info {
     flex: 1;
+    min-width: 0;
 }
+
+#language-mode {
+    margin-top: 6px;
+    max-width: 100%;
+    padding: 3px 4px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+.panel-header { flex-shrink: 0; }
+.panel-header .icon-button { flex-shrink: 0; }
 
 .header-info small {
     display: block;
@@ -280,10 +295,18 @@ textarea:focus-visible {
         width: 100%;
         height: 70dvh;
         max-height: calc(
-            var(--viewport-height) - 65px
+            var(--viewport-height) - var(--bar-height) - env(safe-area-inset-bottom) - 8px
         );
     }
 
+    .panel-header {
+        padding: 8px;
+        gap: 6px;
+    }
+    .panel-header .avatar {
+        width: clamp(64px, calc(var(--viewport-height) * .22), 96px);
+        height: clamp(64px, calc(var(--viewport-height) * .22), 96px);
+    }
     .studio {
         padding: 14px;
     }
@@ -297,7 +320,7 @@ textarea:focus-visible {
 
 <main class="studio">
     <h1>ENDY IMAGE STUDIO</h1>
-    <p>Companion integration test</p>
+    <p id="demo-heading">Companion integration test</p>
 
     <textarea
         id="prompt"
@@ -335,7 +358,12 @@ textarea:focus-visible {
 
             <div class="header-info">
                 <strong>Endy</strong>
-                <small>Creative Companion · Simulation</small>
+                <small id="companion-subtitle">Creative Companion · Simulation</small>
+                <select id="language-mode" aria-label="Companion language">
+                    <option value="auto">Auto</option>
+                    <option value="it">Italiano</option>
+                    <option value="en">English</option>
+                </select>
             </div>
 
             <button
@@ -412,6 +440,126 @@ let isOpen = false;
 let isPinned = false;
 let responseIndex = 0;
 let reviewIndex = 0;
+
+/* DEMO LANGUAGE — browser preference or explicit override */
+const translations = {
+  "en": {
+    "heading": "Companion integration test",
+    "prompt": "Write your image prompt...",
+    "promptLabel": "Image prompt",
+    "generate": "Generate — Demo",
+    "preview": "Image preview",
+    "generated": "Simulated generation completed.",
+    "review": "Ask Endy — Demo",
+    "subtitle": "Creative Companion · Simulation",
+    "language": "Companion language",
+    "auto": "Auto (browser)",
+    "pin": "Keep panel open",
+    "close": "Close companion",
+    "input": "Talk to Endy...",
+    "inputLabel": "Message to Endy",
+    "send": "Send message",
+    "you": "You",
+    "welcome": "Welcome to my studio. Try not to embarrass us.",
+    "initial": "Well... what are we creating today?",
+    "reply1": "Interesting. Tell me more.",
+    "status1": "I'm listening.",
+    "reply2": "Well, at least you're more entertaining than Perchance.",
+    "status2": "A questionable compliment.",
+    "reply3": "You know, we could also just take a coffee break.",
+    "status3": "Coffee break?",
+    "reply4": "I have opinions about this. Several, actually.",
+    "status4": "Endy has opinions.",
+    "look": "Shall we take a look?",
+    "review1": "Six fingers. Perchance, we talked about this.",
+    "review2": "Let's save the idea and pretend this never happened.",
+    "review3": "Finally! Something I'd actually hang on my wall.",
+    "reviewPrefix": "[Demo review] "
+  },
+  "it": {
+    "heading": "Test di integrazione del companion",
+    "prompt": "Scrivi il prompt dell'immagine...",
+    "promptLabel": "Prompt dell'immagine",
+    "generate": "Genera — Demo",
+    "preview": "Anteprima immagine",
+    "generated": "Generazione simulata completata.",
+    "review": "Chiedi a Endy — Demo",
+    "subtitle": "Compagna creativa · Simulazione",
+    "language": "Lingua di Endy",
+    "auto": "Auto (browser)",
+    "pin": "Mantieni aperto il pannello",
+    "close": "Chiudi il pannello",
+    "input": "Parla con Endy...",
+    "inputLabel": "Messaggio per Endy",
+    "send": "Invia messaggio",
+    "you": "Tu",
+    "welcome": "Benvenuto nel mio studio. Cerca di non farci fare brutta figura.",
+    "initial": "Allora... cosa creiamo oggi?",
+    "reply1": "Interessante. Raccontami di più.",
+    "status1": "Ti ascolto.",
+    "reply2": "Beh, almeno sei più divertente di Perchance.",
+    "status2": "Un complimento discutibile.",
+    "reply3": "Sai, potremmo anche prenderci una pausa caffè.",
+    "status3": "Pausa caffè?",
+    "reply4": "Ho delle opinioni al riguardo. Parecchie, in realtà.",
+    "status4": "Endy ha delle opinioni.",
+    "look": "Diamo un'occhiata?",
+    "review1": "Sei dita. Perchance, ne abbiamo già parlato.",
+    "review2": "Salviamo l'idea e facciamo finta che non sia mai successo.",
+    "review3": "Finalmente! Qualcosa che appenderei davvero alla parete.",
+    "reviewPrefix": "[Recensione demo] "
+  }
+};
+const languageSelect = document.querySelector("#language-mode");
+let languageMode = "auto";
+try {
+    const saved = localStorage.getItem("endy-demo-language");
+    if (saved === "it" || saved === "en") languageMode = saved;
+} catch (_) {}
+let language = "en";
+let currentStatusKey = "initial";
+let hasGenerated = false;
+
+function translate(key) {
+    return translations[language][key];
+}
+
+function applyLanguage() {
+    language = languageMode === "auto"
+        ? (/^it(?:-|$)/i.test(navigator.language || "") ? "it" : "en")
+        : languageMode;
+    document.documentElement.lang = language;
+    languageSelect.value = languageMode;
+    const labels = {
+        "#demo-heading": "heading", "#generate": "generate",
+        "#review": "review", "#companion-subtitle": "subtitle",
+        "#language-mode option[value='auto']": "auto",
+        "#endy-status": currentStatusKey,
+        "#preview": hasGenerated ? "generated" : "preview"
+    };
+    for (const [selector, key] of Object.entries(labels))
+        document.querySelector(selector).textContent = translate(key);
+    const attributes = [
+        ["#prompt", "placeholder", "prompt"],
+        ["#prompt", "aria-label", "promptLabel"],
+        ["#language-mode", "aria-label", "language"],
+        ["#pin", "aria-label", "pin"],
+        ["#close-panel", "aria-label", "close"],
+        ["#chat-input", "placeholder", "input"],
+        ["#chat-input", "aria-label", "inputLabel"],
+        ["#chat-form button", "aria-label", "send"]
+    ];
+    for (const [selector, attribute, key] of attributes)
+        document.querySelector(selector).setAttribute(attribute, translate(key));
+}
+
+languageSelect.addEventListener("change", () => {
+    languageMode = languageSelect.value;
+    try {
+        localStorage.setItem("endy-demo-language", languageMode);
+    } catch (_) {}
+    applyLanguage();
+});
 
 /* PANEL CONTROLLER */
 
@@ -491,12 +639,13 @@ function paintExpression() {
     for (const avatar of avatars) avatar.textContent = currentExpression;
 }
 
-function setExpression(expression, status) {
+function setExpression(expression, statusKey) {
     currentExpression = expression;
     paintExpression();
 
+    currentStatusKey = statusKey;
     document.querySelector("#endy-status").textContent =
-        status;
+        translate(statusKey);
 }
 
 async function initializeExpressions() {
@@ -529,7 +678,7 @@ function addMessage(role, text) {
     message.className = "message " + role;
 
     message.textContent =
-        (role === "endy" ? "Endy: " : "You: ") + text;
+        (role === "endy" ? "Endy: " : translate("you") + ": ") + text;
 
     chat.appendChild(message);
     chat.scrollTop = chat.scrollHeight;
@@ -537,24 +686,24 @@ function addMessage(role, text) {
 
 const demoReplies = [
     {
-        text: "Interesting. Tell me more.",
+        text: "reply1",
         expression: "🤔",
-        status: "I'm listening."
+        status: "status1"
     },
     {
-        text: "Well, at least you're more entertaining than Perchance.",
+        text: "reply2",
         expression: "😏",
-        status: "A questionable compliment."
+        status: "status2"
     },
     {
-        text: "You know, we could also just take a coffee break.",
+        text: "reply3",
         expression: "😊",
-        status: "Coffee break?"
+        status: "status3"
     },
     {
-        text: "I have opinions about this. Several, actually.",
+        text: "reply4",
         expression: "🙄",
-        status: "Endy has opinions."
+        status: "status4"
     }
 ];
 
@@ -574,7 +723,7 @@ document.querySelector("#chat-form")
             responseIndex++ % demoReplies.length
         ];
 
-        addMessage("endy", reply.text);
+        addMessage("endy", translate(reply.text));
 
         setExpression(
             reply.expression,
@@ -587,23 +736,23 @@ document.querySelector("#chat-form")
 document.querySelector("#generate")
     .addEventListener("click", () => {
 
-        document.querySelector("#preview").textContent =
-            "Simulated generation completed.";
+        hasGenerated = true;
+        document.querySelector("#preview").textContent = translate("generated");
 
-        setExpression("🤔", "Shall we take a look?");
+        setExpression("🤔", "look");
     });
 
 const demoReviews = [
     {
-        text: "Six fingers. Perchance, we talked about this.",
+        text: "review1",
         expression: "🙄"
     },
     {
-        text: "Let's save the idea and pretend this never happened.",
+        text: "review2",
         expression: "😑"
     },
     {
-        text: "Finally! Something I'd actually hang on my wall.",
+        text: "review3",
         expression: "😊"
     }
 ];
@@ -616,7 +765,7 @@ document.querySelector("#review")
         ];
 
         setPanel(true);
-        addMessage("endy", "[Demo review] " + review.text);
+        addMessage("endy", translate("reviewPrefix") + translate(review.text));
         setExpression(review.expression, review.text);
     });
 
@@ -661,10 +810,8 @@ if (window.visualViewport) {
 
 updateViewport();
 
-addMessage(
-    "endy",
-    "Welcome to my studio. Try not to embarrass us."
-);
+applyLanguage();
+addMessage("endy", translate("welcome"));
 
 void initializeExpressions();
 </script>

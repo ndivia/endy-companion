@@ -11,7 +11,7 @@ This file is the persistent handoff for development across conversations. It rec
 
 | Component | State |
 | --- | --- |
-| Companion UI 0.1.1 | Source integration committed; sticker rendering in both avatars, emoji fallback, existing simulated studio and mock chat; browser and deployment validation pending |
+| Companion UI 0.1.2 | Source integration committed; sticker rendering in both avatars, emoji fallback, existing simulated studio and mock chat; larger avatars and bilingual demo; browser and deployment validation pending |
 | Character Core 0.2.0 | Present; development draft, not a final character canon |
 | Character Core loader and prompt builder | Present as an independent ES module |
 | Character Core tests | PASS on Node.js 22.16.0, 2026-12-04 |
@@ -73,12 +73,12 @@ The README reports testing with Node.js 22. Test coverage includes schema valida
 
 ## 5. Exact restart point
 
-Next development topic: **UI 0.1.1 browser validation**.
+Next development topic: **UI 0.1.2 browser validation**.
 
 1. Confirm visual classification of the 18 assets in [ENDY Character Studio](https://github.com/ndivia/endy-character-studio/tree/main/stickers). Filenames were verified, but visual interpretation is provisional. No source assets were renamed.
 2. Both `node tests/expression-engine.test.mjs` and `node tests/character-core.test.mjs` passed. Review the manifest and confirm the provisional alias mapping.
 3. Expression Engine source integration is complete. Module/manifest failure preserves the original emoji UI; individual image failure preserves the resolved emoji. No inference from conversation text is implemented.
-4. Validate UI 0.1.1 in a real browser: open/close/pin, chat and review cycles, synchronized avatars, keyboard/mobile layout, blocked sticker requests and blocked manifest. Confirm the deployment before treating UI 0.1.1 as validated.
+4. Validate UI 0.1.2 in a real browser (including Italian/English selector and larger avatars): open/close/pin, chat and review cycles, synchronized avatars, keyboard/mobile layout, blocked sticker requests and blocked manifest. Confirm the deployment before treating UI 0.1.2 as validated.
 5. Integrate Character Core into the UI only after the standalone UI release is validated, following README guidance.
 6. Revisit the Conversation Engine, memory and AI provider selection later; do not assume any service or cost commitment.
 
@@ -88,7 +88,7 @@ The nine existing Character Core expression identifiers are `smirk`, `thinking`,
 
 - Recover any remaining design decisions from the preceding development conversation as needed; the full history was not available at this checkpoint.
 - Verify sticker visuals and mapping; all 18 filenames were confirmed. Check real runtime image loading and fallback; the current demo exercises a subset.
-- Language consistency: author reports responses approximately 75% English and 25% Italian. The main-branch mock UI still contains fixed English responses, so the reported model output is not attributable to this code alone. Identify the actual model/provider before changing its instructions; future conversational replies should follow the user's language consistently unless explicitly asked otherwise.
+- Language consistency: author reports responses approximately 75% English and 25% Italian. UI 0.1.1 contained fixed English responses. UI 0.1.2 adds Italian and English demo translations with a browser-locale default and explicit override. True conversational language detection remains unimplemented. Identify the actual model/provider before changing its instructions; future conversational replies should follow the user's language consistently unless explicitly asked otherwise.
 - Validate the Character Core draft with the author.
 - Rerun tests after further changes and check the UI on desktop and mobile before claiming a release.
 - Record the Companion extension in Master Architecture before integration.
@@ -109,3 +109,5 @@ When a development conversation reaches its length limit, start the next numbere
 - **2026-12-04 — Test verification:** both standalone Node suites passed using local copies with Git blob hashes identical to the six committed files. Direct network access from the test runtime was unavailable; live image retrieval and browser integration were not tested.
 
 - **2026-12-04 — UI 0.1.1:** integrated the Expression Engine into the bar and panel avatars via asynchronous dynamic imports. Added a standalone DOM adapter and test suite; retained original demo English text, controls and viewport logic. Module/manifest failure preserves original emoji; failed image loads preserve mapped emoji; stale image events cannot replace a newer expression. No Character Core integration, provider selection, memory changes or asset renaming. Local Node.js 22.16.0 adapter test passed with a DOM double; Git blob hashes will be checked against the tested copies (adapter 8f93b38baa07c8d390de0163753bf4fc992ecd1f, test 9d1f2b97ecb6b414aa02d912b7301e0407ceb31e). Real-browser and deployment validation remain pending.
+
+- **2026-12-04 — UI 0.1.2:** author confirmed stickers are visible but too small and demo replies are English-only. Increased bar sticker to 56px and panel sticker to up to 112px desktop / 96px mobile, removed circular masking, adjusted available panel height and added Italian/English localization with browser-locale default and local override. Existing chat history remains unchanged. No AI, Character Core integration or new provider. Translation key parity checked; inline JavaScript syntax check: PASS. Live rendering and mobile keyboard layout still need validation.

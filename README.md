@@ -1,6 +1,6 @@
-# ENDY Companion — UI 0.1.1 / Character Core 0.2.0 (development draft)
+# ENDY Companion — UI 0.1.2 / Character Core 0.2.0 (development draft)
 
-UI 0.1.1 integrates the standalone Expression Engine with the existing mock chat. Browser and deployment validation are pending. Character Core remains an independent development draft for the future Conversation Engine and must not be integrated until the UI is validated.
+UI 0.1.2 builds on UI 0.1.1, which integrates the standalone Expression Engine with the existing mock chat. Browser and deployment validation are pending. Character Core remains an independent development draft for the future Conversation Engine and must not be integrated until the UI is validated.
 
 The modules and test files are already in the repository. Serve the repository root over HTTP. The core file contains public fictional character data only. Private memories must be stored separately. No API credentials, model calls, or personal data belong here.
 
@@ -26,4 +26,8 @@ Serve via HTTP (GitHub Pages or a local server), not file:// for the fetch loade
 - `index.html`: non-blocking initialization; bar and panel share the latest expression. Failed module/manifest loading leaves the original emoji UI operational. Individual image failure preserves its mapped emoji.
 - `tests/expression-view.test.mjs`: run `node tests/expression-view.test.mjs` to test the adapter with a DOM double.
 
-Manual browser checks: open/close/pin the panel; cycle chat replies and demo reviews; confirm both avatars update; test narrow viewport and mobile keyboard; block remote sticker requests and verify fallback; block the manifest and verify the original emoji UI and demo controls. The 18 sticker assets are external to this repository; the mock UI exercises a subset of expressions. Demo texts remain fixed English; this is not a language-controller or AI release.
+Manual browser checks: open/close/pin the panel; cycle chat replies and demo reviews; confirm both avatars update; test narrow viewport and mobile keyboard; block remote sticker requests and verify fallback; block the manifest and verify the original emoji UI and demo controls. The 18 sticker assets are external to this repository; the mock UI exercises a subset of expressions. Demo texts are now available in Italian and English; this is not an AI language controller.
+
+## UI 0.1.2
+
+Larger unmasked stickers (56px bar, up to 112px panel desktop and 96px mobile, compact with reduced viewport height). Bottom bar and panel viewport calculations account for the increased height. Demo language defaults to Italian for an Italian browser locale and English otherwise, with an explicit Auto/Italiano/English selector and locally saved override. All new demo replies, status and demo labels use that selection; existing chat history is not translated. This does not detect message language or call an AI model. Browser and mobile validation pending.
