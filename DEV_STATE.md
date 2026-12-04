@@ -1,0 +1,100 @@
+# ENDY Companion — Development State
+
+**Last verified:** 2026-12-04  
+**Repository:** [ndivia/endy-companion](https://github.com/ndivia/endy-companion)  
+**Branch:** `main`  
+**Development continuation:** [ENDY] Companion — 02
+
+This file is the persistent handoff for development across conversations. It records verified repository state, not a release announcement. The source files and README remain authoritative.
+
+## 1. Current state
+
+| Component | State |
+| --- | --- |
+| Companion UI 0.1.0 | Present in index.html; simulated studio and mock chat with emoji expressions |
+| UI 0.1.1 | Planned; validate and publish independently before Character Core integration, as specified by README |
+| Character Core 0.2.0 | Present; development draft, not a final character canon |
+| Character Core loader and prompt builder | Present as an independent ES module |
+| Character Core tests | Present; not rerun during this handoff |
+| Expression Engine | Planned; sticker mapping and independent module not yet implemented |
+| Conversation Engine | Not implemented; no AI provider selected |
+| Persistent memory and vision processing | Not implemented |
+
+## 2. Verified repository structure
+
+```text
+endy-companion/
+├── README.md
+├── DEV_STATE.md
+├── index.html
+├── core/
+│   └── character.json
+├── js/
+│   └── character-core.mjs
+└── tests/
+    └── character-core.test.mjs
+```
+
+All files other than this handoff were confirmed in the main branch before this document was created. The core directory already exists. Do not recreate or overwrite existing files unnecessarily.
+
+## 3. Established architecture and boundaries
+
+- Companion is an optional transversal appendage to ENDY Image Studio, not a mandatory seventh creative application. Report its extension to Master Architecture before integration.
+- The six core creative applications remain independent. Companion failures must not break the generator.
+- Keep the character data, UI and future conversation, expression and memory components modular.
+- Character Core holds public fictional identity, preferences, personality, behavior, evolution boundaries, tone examples and expression identifiers.
+- Personality and artistic taste are provisional until validated by the author. Preserve the established visual canon and distinguish stable identity from adaptable user-specific state.
+- User-specific memories must remain separate from the public character file. Never store personal data or API credentials in public source files.
+- Keep the character recognizable and capable of casual conversation as well as studio guidance. Perchance is the image generator, not a second conversational agent.
+- Tone examples are illustrative, not canned responses. The default system prompt omits visual appearance, examples and expression data to reduce context size.
+- No AI provider, paid API commitment or hosting expansion has been approved in this handoff.
+
+## 4. Character Core interface and validation
+
+```js
+import { loadCharacter, buildSystemPrompt } from './js/character-core.mjs';
+const character = await loadCharacter();
+const systemPrompt = buildSystemPrompt(character);
+```
+
+Serve over HTTP (GitHub Pages or a local server); the loader is not intended for file://. Invalid data fails explicitly and future UI integration must handle that failure gracefully.
+
+Run the existing tests from the repository root:
+
+```sh
+node tests/character-core.test.mjs
+```
+
+The README reports testing with Node.js 22. Test coverage includes schema validation, invalid input, loader success/failure, concise prompt, optional examples and omission of the visual canon. No fresh test execution or browser/deployment verification was performed for this checkpoint.
+
+## 5. Exact restart point
+
+Next development topic: **Expression Engine**.
+
+1. Inspect the existing sticker assets in [ENDY Character Studio](https://github.com/ndivia/endy-character-studio/tree/main/stickers). Verify the actual filenames and classify the expected 18 expressions before writing any mapping. Do not rename the source assets.
+2. Define `core/expressions.json` with verified mappings and a neutral fallback. The filename is planned, not present before this checkpoint. Confirm the schema and loading behavior before implementation.
+3. Implement and test a standalone Expression Engine. Keep emoji fallback and compatibility with the mock UI; confirm the integration approach against the existing expression controller.
+4. Validate and publish UI 0.1.1 separately, preserving mobile behavior and the existing mock chat. Coordinate expression integration with this UI release.
+5. Integrate Character Core into the UI only after the standalone UI release is validated, following README guidance.
+6. Revisit the Conversation Engine, memory and AI provider selection later; do not assume any service or cost commitment.
+
+The nine existing Character Core expression identifiers are `smirk`, `thinking`, `smile`, `rolling-eyes`, `neutral`, `excited`, `embarrassed`, `amused`, and `serious`. The mapping between these identifiers and the sticker library still needs verification.
+
+## 6. Open issues
+
+- Recover any remaining design decisions from the preceding development conversation as needed; the full history was not available at this checkpoint.
+- Verify sticker availability, names and mapping.
+- Validate the Character Core draft with the author.
+- Rerun tests and check the UI on desktop and mobile before claiming a release.
+- Record the Companion extension in Master Architecture before integration.
+- Decide future provider, privacy, memory storage and integration details separately.
+
+## 7. Handoff maintenance
+
+Update this file after each significant development milestone, including actual files changed, relevant version or commit, test results (or explicitly not run), architectural decisions, unresolved issues and the exact next step. Distinguish planned work from committed code and deployed/tested functionality. Never include secrets or private user memories.
+
+When a development conversation reaches its length limit, start the next numbered Companion conversation within the PERCHANCE project and read this file, README and the relevant source files before changing code.
+
+### Checkpoint log
+
+- **2026-12-04 — Companion 02:** recovered the repository state after the previous conversation reached its length limit. Confirmed UI 0.1.0 and Character Core 0.2.0 draft files on main. Created this handoff; no application code changes or fresh test execution.
