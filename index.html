@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>ENDY Companion — v0.1.0</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --background: #13171e;
+    --surface: #1c232e;
+    --panel: #222b38;
+    --border: #354152;
+    --accent: #91b9e8;
+    --text: #e6ebf2;
+    --muted: #9da9b9;
+    --bar-height: 48px;
+    --keyboard-offset: 0px;
+    --viewport-height: 100dvh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    padding-bottom: calc(
+        var(--bar-height) + env(safe-area-inset-bottom)
+    );
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 10px 14px;
+}
+
+button:hover {
+    background: #354152;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* SIMULATED IMAGE STUDIO */
+
+.studio {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.studio h1 {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.studio textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    resize: vertical;
+}
+
+.preview {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    margin: 16px 0;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
+    padding: 16px;
+}
+
+/* COMPANION ROOT */
+
+#companion {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--keyboard-offset);
+    z-index: 9999;
+}
+
+/* PERSISTENT BOTTOM BAR */
+
+#endy-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--bar-height);
+    padding: 4px 16px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: #293548;
+    text-align: left;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #35455c;
+    font-size: 23px;
+}
+
+.bar-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bar-name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#endy-status {
+    font-size: 11px;
+    color: #b6c4d6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* EXPANDABLE PANEL */
+
+#endy-panel {
+    width: min(440px, 100%);
+    height: min(
+        560px,
+        calc(var(--viewport-height) - 80px)
+    );
+    max-height: 80dvh;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -8px 40px #0005;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header .avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 32px;
+}
+
+.header-info {
+    flex: 1;
+}
+
+.header-info small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.icon-button {
+    padding: 8px;
+}
+
+#pin[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: #354d6b;
+}
+
+/* CONVERSATION */
+
+#chat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 88%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.message.endy {
+    align-self: flex-start;
+    background: #303c4e;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #3a526e;
+}
+
+#chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid var(--border);
+}
+
+#chat-input {
+    flex: 1;
+    min-width: 0;
+    background: #171e29;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+#chat-form button {
+    background: #3a526e;
+}
+
+@media (max-width: 600px) {
+    #endy-panel {
+        width: 100%;
+        height: 70dvh;
+        max-height: calc(
+            var(--viewport-height) - 65px
+        );
+    }
+
+    .studio {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOCK GENERATOR -->
+
+<main class="studio">
+    <h1>ENDY IMAGE STUDIO</h1>
+    <p>Companion integration test</p>
+
+    <textarea
+        id="prompt"
+        aria-label="Image prompt"
+        placeholder="Write your image prompt..."
+    ></textarea>
+
+    <button id="generate" type="button">
+        Generate — Demo
+    </button>
+
+    <div class="preview" id="preview">
+        Image preview
+    </div>
+
+    <button id="review" type="button">
+        Ask Endy — Demo
+    </button>
+</main>
+
+<!-- COMPANION -->
+
+<div id="companion">
+
+    <section
+        id="endy-panel"
+        aria-label="Endy Companion"
+        hidden
+    >
+
+        <header class="panel-header">
+
+            <div class="avatar" id="panel-avatar"
+                 aria-hidden="true">😏</div>
+
+            <div class="header-info">
+                <strong>Endy</strong>
+                <small>Creative Companion · Simulation</small>
+            </div>
+
+            <button
+                id="pin"
+                class="icon-button"
+                aria-label="Keep panel open"
+                aria-pressed="false"
+                type="button"
+            >📌</button>
+
+            <button
+                id="close-panel"
+                class="icon-button"
+                aria-label="Close companion"
+                type="button"
+            >✕</button>
+
+        </header>
+
+        <div id="chat"
+             role="log"
+             aria-live="polite"></div>
+
+        <form id="chat-form">
+
+            <input
+                id="chat-input"
+                autocomplete="off"
+                aria-label="Message to Endy"
+                placeholder="Talk to Endy..."
+            >
+
+            <button type="submit"
+                    aria-label="Send message">➤</button>
+
+        </form>
+
+    </section>
+
+    <button
+        id="endy-bar"
+        aria-expanded="false"
+        aria-controls="endy-panel"
+        type="button"
+    >
+
+        <span class="avatar" id="bar-avatar"
+              aria-hidden="true">😏</span>
+
+        <span class="bar-info">
+            <span class="bar-name">Endy</span>
+            <span id="endy-status" style="display:block">
+                Well... what are we creating today?
+            </span>
+        </span>
+
+        <span id="bar-arrow" aria-hidden="true">▲</span>
+
+    </button>
+
+</div>
+
+<script>
+"use strict";
+
+const companion = document.querySelector("#companion");
+const panel = document.querySelector("#endy-panel");
+const bar = document.querySelector("#endy-bar");
+const chat = document.querySelector("#chat");
+const input = document.querySelector("#chat-input");
+const pin = document.querySelector("#pin");
+
+let isOpen = false;
+let isPinned = false;
+let responseIndex = 0;
+let reviewIndex = 0;
+
+/* PANEL CONTROLLER */
+
+function setPanel(open) {
+    isOpen = open;
+    panel.hidden = !open;
+
+    bar.setAttribute("aria-expanded", String(open));
+
+    document.querySelector("#bar-arrow").textContent =
+        open ? "▼" : "▲";
+
+    if (open) {
+        chat.scrollTop = chat.scrollHeight;
+    } else {
+        input.blur();
+    }
+}
+
+bar.addEventListener("click", () => {
+    setPanel(!isOpen);
+});
+
+document.querySelector("#close-panel")
+    .addEventListener("click", () => {
+        setPanel(false);
+        bar.focus();
+    });
+
+pin.addEventListener("click", () => {
+    isPinned = !isPinned;
+
+    pin.setAttribute(
+        "aria-pressed",
+        String(isPinned)
+    );
+});
+
+document.addEventListener("pointerdown", event => {
+    if (
+        isOpen &&
+        !isPinned &&
+        !companion.contains(event.target)
+    ) {
+        setPanel(false);
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen) {
+        setPanel(false);
+        bar.focus();
+    }
+});
+
+/* EXPRESSION CONTROLLER */
+
+function setExpression(expression, status) {
+    document.querySelector("#bar-avatar").textContent =
+        expression;
+
+    document.querySelector("#panel-avatar").textContent =
+        expression;
+
+    document.querySelector("#endy-status").textContent =
+        status;
+}
+
+/* MESSAGE CONTROLLER */
+
+function addMessage(role, text) {
+    const message = document.createElement("div");
+
+    message.className = "message " + role;
+
+    message.textContent =
+        (role === "endy" ? "Endy: " : "You: ") + text;
+
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+const demoReplies = [
+    {
+        text: "Interesting. Tell me more.",
+        expression: "🤔",
+        status: "I'm listening."
+    },
+    {
+        text: "Well, at least you're more entertaining than Perchance.",
+        expression: "😏",
+        status: "A questionable compliment."
+    },
+    {
+        text: "You know, we could also just take a coffee break.",
+        expression: "😊",
+        status: "Coffee break?"
+    },
+    {
+        text: "I have opinions about this. Several, actually.",
+        expression: "🙄",
+        status: "Endy has opinions."
+    }
+];
+
+document.querySelector("#chat-form")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        addMessage("user", text);
+        input.value = "";
+
+        const reply = demoReplies[
+            responseIndex++ % demoReplies.length
+        ];
+
+        addMessage("endy", reply.text);
+
+        setExpression(
+            reply.expression,
+            reply.status
+        );
+    });
+
+/* SIMULATED STUDIO EVENTS */
+
+document.querySelector("#generate")
+    .addEventListener("click", () => {
+
+        document.querySelector("#preview").textContent =
+            "Simulated generation completed.";
+
+        setExpression("🤔", "Shall we take a look?");
+    });
+
+const demoReviews = [
+    {
+        text: "Six fingers. Perchance, we talked about this.",
+        expression: "🙄"
+    },
+    {
+        text: "Let's save the idea and pretend this never happened.",
+        expression: "😑"
+    },
+    {
+        text: "Finally! Something I'd actually hang on my wall.",
+        expression: "😊"
+    }
+];
+
+document.querySelector("#review")
+    .addEventListener("click", () => {
+
+        const review = demoReviews[
+            reviewIndex++ % demoReviews.length
+        ];
+
+        setPanel(true);
+        addMessage("endy", "[Demo review] " + review.text);
+        setExpression(review.expression, review.text);
+    });
+
+/* MOBILE VIEWPORT */
+
+function updateViewport() {
+    const viewport = window.visualViewport;
+
+    const height = viewport
+        ? viewport.height
+        : window.innerHeight;
+
+    const offset = viewport
+        ? Math.max(
+            0,
+            window.innerHeight -
+            viewport.height -
+            viewport.offsetTop
+        )
+        : 0;
+
+    document.documentElement.style.setProperty(
+        "--viewport-height", height + "px"
+    );
+
+    document.documentElement.style.setProperty(
+        "--keyboard-offset", offset + "px"
+    );
+}
+
+window.addEventListener("resize", updateViewport);
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener(
+        "resize", updateViewport
+    );
+
+    window.visualViewport.addEventListener(
+        "scroll", updateViewport
+    );
+}
+
+updateViewport();
+
+addMessage(
+    "endy",
+    "Welcome to my studio. Try not to embarrass us."
+);
+</script>
+
+</body>
+</html>
