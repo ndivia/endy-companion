@@ -1,0 +1,330 @@
+{
+  "version": "0.1.0",
+  "language": "it",
+  "architecture": "ENDY Master Architecture 1.0 (2026-12-01), confini e funzionalità pianificate",
+  "reviewed": "2026-12-06",
+  "tools": [
+    {
+      "id": "idea",
+      "name": "Idea Studio",
+      "url": "https://ndivia.github.io/endy-idea-studio/",
+      "source": "https://github.com/ndivia/endy-idea-studio/blob/main/index.html",
+      "revision": "60fa654e2238bedc90559c05c4fe61171075f9c3",
+      "state": "Sorgente verificato · 0.1",
+      "summary": "Scene, soggetti, ambienti, composizione. UI con Generate idea, seed, sintassi e export JSON."
+    },
+    {
+      "id": "character",
+      "name": "Character Studio",
+      "url": "https://ndivia.github.io/endy-character-studio/",
+      "source": "https://github.com/ndivia/endy-character-studio/blob/main/index.html",
+      "revision": "b14fff648857ce38c9076ad6042054883526c078",
+      "state": "Sorgente verificato · 0.3.2",
+      "summary": "Fisionomia e archivio OC. Presenti anche Pose e Outfit + accessories."
+    },
+    {
+      "id": "style",
+      "name": "Style Studio",
+      "url": "https://ndivia.github.io/endy-style-studio/",
+      "source": "https://github.com/ndivia/endy-style-studio/blob/main/index.html",
+      "revision": "bf9b29163296b8f9008325535c97a8b40c57eb34",
+      "state": "Sorgente verificato · DEV 0.2.0",
+      "summary": "Preset, mix di stili, tag positivi e negativi, sintassi di destinazione."
+    },
+    {
+      "id": "vision",
+      "name": "Vision Studio",
+      "url": "https://ndivia.github.io/endy-image-studio-data/",
+      "source": "https://github.com/ndivia/endy-image-studio-data/blob/endy-vision-studio/index.html",
+      "revision": "62649a05c411f6577ec4b221d3c3e83baf9ba23e",
+      "state": "Sorgente verificato · 0.2",
+      "summary": "Reverse prompting tramite Vision Bridge; analisi dipendente dal provider."
+    },
+    {
+      "id": "outfit",
+      "name": "Outfit Studio",
+      "url": null,
+      "source": null,
+      "revision": null,
+      "state": "Previsto · sorgente non verificato",
+      "summary": "Abbigliamento, accessori, materiali, equipaggiamento. Nessuna pagina confermata."
+    },
+    {
+      "id": "image",
+      "name": "Image Studio",
+      "url": null,
+      "source": null,
+      "revision": null,
+      "state": "Generatore centrale · sorgente corrente non acquisito",
+      "summary": "Coordinamento e generazione immagini; integrazioni modulari previste, non confermate."
+    }
+  ],
+  "cards": [
+    {
+      "id": "idea-route",
+      "tool": "idea",
+      "title": "Scene e ambientazioni",
+      "aliases": [
+        "idea studio",
+        "ambientazione",
+        "paesaggio",
+        "scena",
+        "composizione",
+        "posa",
+        "pose",
+        "landscape",
+        "scene",
+        "composition",
+        "panorama"
+      ],
+      "answer": "Per costruire la scena usa Idea Studio. Il sorgente mostra Generate idea, tipo di soggetto, mondo/genere, complessità e seed. Per un'identità canonica usa Character Studio.",
+      "kind": "route"
+    },
+    {
+      "id": "idea-seed",
+      "tool": "idea",
+      "title": "Seed e riproducibilità",
+      "aliases": [
+        "seed",
+        "replay seed",
+        "ripeti scena",
+        "stessa scena",
+        "stesso seed",
+        "bloccare seed"
+      ],
+      "answer": "Idea Studio dispone del campo Seed e di Replay seed / ignore locks, che esplicitamente ignora i blocchi. Il seed della scena non è necessariamente quello del modello di generazione immagini.",
+      "kind": "help"
+    },
+    {
+      "id": "idea-export",
+      "tool": "idea",
+      "title": "Esportare una scena",
+      "aliases": [
+        "export scene json",
+        "esportare scena",
+        "esporta scena",
+        "copy prompt idea",
+        "copia prompt idea",
+        "send to studio"
+      ],
+      "answer": "Idea Studio mostra Copy prompt, Export scene JSON e Send to Studio. Usa Copy prompt per un trasferimento manuale; Send to Studio è presente nel sorgente, ma la compatibilità con il generatore corrente non è verificata.",
+      "kind": "help"
+    },
+    {
+      "id": "character-route",
+      "tool": "character",
+      "title": "Personaggi e fisionomia",
+      "aliases": [
+        "character studio",
+        "personaggio",
+        "personaggi",
+        "oc",
+        "fisionomia",
+        "capelli",
+        "occhi",
+        "character",
+        "physiognomy"
+      ],
+      "answer": "Character Studio contiene Physiognomy e OC & preset library. Usalo per costruire un'identità visiva o gestire un OC. Non duplicare la fisionomia in Idea.",
+      "kind": "route"
+    },
+    {
+      "id": "character-endy",
+      "tool": "character",
+      "title": "Caricare il canone di Endy",
+      "aliases": [
+        "load endy",
+        "endy canon",
+        "canone endy",
+        "caricare endy",
+        "carica endy",
+        "oc endy"
+      ],
+      "answer": "In Character Studio è presente Load Endy · canon. Carica il riferimento canonico e controlla la preview prima di copiare il prompt. Una variante non equivale a una modifica del canone.",
+      "kind": "help"
+    },
+    {
+      "id": "character-save",
+      "tool": "character",
+      "title": "Salvare e trasferire OC",
+      "aliases": [
+        "salvare oc",
+        "salva personaggio",
+        "save to library",
+        "save current preset",
+        "export library backup",
+        "backup personaggi",
+        "import json",
+        "esportare personaggio"
+      ],
+      "answer": "Character Studio presenta Save to library, Export JSON, Import JSON ed Export library backup. Distingui backup della libreria da esportazione di un singolo personaggio; controlla Export scope.",
+      "kind": "help"
+    },
+    {
+      "id": "style-route",
+      "tool": "style",
+      "title": "Stili artistici",
+      "aliases": [
+        "style studio",
+        "stile",
+        "stili",
+        "cel shading",
+        "lineart",
+        "pittorico",
+        "realismo",
+        "artistic style",
+        "shading"
+      ],
+      "answer": "Style Studio presenta Library, Load, Mix, Positive, Negative e Target model. La luce fisica appartiene a Idea; il trattamento artistico a Style.",
+      "kind": "route"
+    },
+    {
+      "id": "style-mix",
+      "tool": "style",
+      "title": "Combinare stili e tag",
+      "aliases": [
+        "mix",
+        "mix stili",
+        "combinare stili",
+        "tag pool",
+        "tag positivi",
+        "tag negativi",
+        "mescolare stili"
+      ],
+      "answer": "Style Studio mostra Mix, Positive e Negative separati, Tag Pool e Custom element. Seleziona il modello di destinazione e controlla i due output prima di copiarli.",
+      "kind": "help"
+    },
+    {
+      "id": "vision-route",
+      "tool": "vision",
+      "title": "Analizzare un'immagine",
+      "aliases": [
+        "vision studio",
+        "reverse prompting",
+        "descrivere immagine",
+        "descrizione immagine",
+        "analizzare immagine",
+        "image to text",
+        "image analysis",
+        "reverse prompt"
+      ],
+      "answer": "Vision Studio presenta Source image, Output length, Prompt syntax e Analyze image. L'analisi necessita di un Vision Bridge funzionante; 3ND-RY non analizza immagini.",
+      "kind": "route"
+    },
+    {
+      "id": "vision-bridge",
+      "tool": "vision",
+      "title": "Connessione Vision Bridge",
+      "aliases": [
+        "vision bridge",
+        "bridge occupato",
+        "handshake",
+        "timeout vision",
+        "connect vision",
+        "vision non funziona",
+        "errore bridge"
+      ],
+      "answer": "Vision Studio presenta Connect, stato e Test text. Verifica prima la connessione e prova Test text; se il provider è indisponibile, 3ND-RY non sostituisce l'analisi AI.",
+      "kind": "help"
+    },
+    {
+      "id": "outfit-route",
+      "tool": "outfit",
+      "title": "Abbigliamento e accessori",
+      "aliases": [
+        "outfit studio",
+        "abbigliamento",
+        "vestiti",
+        "accessori",
+        "outfit",
+        "clothing",
+        "scarpe"
+      ],
+      "answer": "Outfit Studio è previsto come sede specialistica dell'abbigliamento. Nella UI verificata di Character Studio esiste già Outfit + accessories. Per ora consulta Character Studio; nessuna pagina Outfit autonoma verificata.",
+      "kind": "overlap"
+    },
+    {
+      "id": "pose-overlap",
+      "tool": "character",
+      "title": "Pose: confine fra Character e Idea",
+      "aliases": [
+        "pose character",
+        "pose idea",
+        "posa character",
+        "posa idea",
+        "pose outfit",
+        "sovrapposizione pose",
+        "doppia posa"
+      ],
+      "answer": "La Master Architecture assegna azione e posa a Idea, ma Character Studio presenta attualmente Pose. Nell'uso autonomo puoi usare quella sezione; nell'assemblaggio futuro va scelto un solo contributo autorevole per la posa.",
+      "kind": "overlap"
+    },
+    {
+      "id": "image-route",
+      "tool": "image",
+      "title": "Generatore centrale",
+      "aliases": [
+        "image studio",
+        "generatore principale",
+        "generare immagini",
+        "generazione immagini",
+        "image generation",
+        "prompt finale"
+      ],
+      "answer": "Image Studio è il generatore centrale. La Master Architecture prevede contributi distinti, Manual e Modular e ricomposizione del prompt. Il sorgente corrente non è stato acquisito: i controlli modulari non sono confermati.",
+      "kind": "architecture"
+    },
+    {
+      "id": "module-lock",
+      "tool": "image",
+      "title": "Random, famiglie e blocchi",
+      "aliases": [
+        "random",
+        "randomize",
+        "famiglie",
+        "family",
+        "lock",
+        "blocchi",
+        "none",
+        "apply",
+        "customize"
+      ],
+      "answer": "Regola progettuale: Family limita le estrazioni; Lock conserva il valore; None omette il contributo; Apply dovrebbe aggiornare solo il modulo interessato. I controlli effettivi dipendono dalla versione dello strumento.",
+      "kind": "architecture"
+    },
+    {
+      "id": "lighting-overlap",
+      "tool": "style",
+      "title": "Luce e trattamento artistico",
+      "aliases": [
+        "illuminazione",
+        "luce",
+        "lighting",
+        "palette",
+        "colori scena",
+        "colori stile",
+        "luce idea",
+        "luce style"
+      ],
+      "answer": "Luce fisica, meteo e atmosfera appartengono a Idea. Shading e trattamento cromatico artistico appartengono a Style. Evita descrizioni incompatibili nei due contributi.",
+      "kind": "overlap"
+    },
+    {
+      "id": "android",
+      "tool": "image",
+      "title": "Funzioni di 3ND-RY",
+      "aliases": [
+        "3nd ry",
+        "android",
+        "androide",
+        "senza ia",
+        "offline",
+        "quota",
+        "provider",
+        "saracinesca"
+      ],
+      "answer": "3ND-RY consulta schede tecniche predefinite, identifica argomenti e propone collegamenti. Non usa IA, non modifica prompt e non accede alla memoria personale di Endy.",
+      "kind": "system"
+    }
+  ]
+}
