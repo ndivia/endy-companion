@@ -1,8 +1,8 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "language": "it",
-  "architecture": "ENDY Master Architecture 1.0 (2026-12-01), confini e funzionalità pianificate",
-  "reviewed": "2026-12-06",
+  "architecture": "ENDY Master Architecture 1.1 (2026-12-07)",
+  "reviewed": "2026-12-08",
   "tools": [
     {
       "id": "idea",
@@ -10,8 +10,8 @@
       "url": "https://ndivia.github.io/endy-idea-studio/",
       "source": "https://github.com/ndivia/endy-idea-studio/blob/main/index.html",
       "revision": "60fa654e2238bedc90559c05c4fe61171075f9c3",
-      "state": "Sorgente verificato · 0.1",
-      "summary": "Scene, soggetti, ambienti, composizione. UI con Generate idea, seed, sintassi e export JSON."
+      "state": "Sorgente storico verificato 06/12 · 0.1",
+      "summary": "Idea Generator e Visual Director: scena, ruoli e numero di soggetti, azioni narrative, camera, luce fisica e ambiente."
     },
     {
       "id": "character",
@@ -19,8 +19,8 @@
       "url": "https://ndivia.github.io/endy-character-studio/",
       "source": "https://github.com/ndivia/endy-character-studio/blob/main/index.html",
       "revision": "b14fff648857ce38c9076ad6042054883526c078",
-      "state": "Sorgente verificato · 0.3.2",
-      "summary": "Fisionomia e archivio OC. Presenti anche Pose e Outfit + accessories."
+      "state": "Sorgente storico verificato 06/12 · 0.3.2",
+      "summary": "Identità visiva, OC, abbigliamento, accessori, pose di presentazione ed espressioni. Un personaggio alla volta."
     },
     {
       "id": "style",
@@ -28,7 +28,7 @@
       "url": "https://ndivia.github.io/endy-style-studio/",
       "source": "https://github.com/ndivia/endy-style-studio/blob/main/index.html",
       "revision": "bf9b29163296b8f9008325535c97a8b40c57eb34",
-      "state": "Sorgente verificato · DEV 0.2.0",
+      "state": "Sorgente storico verificato 06/12 · DEV 0.2.0",
       "summary": "Preset, mix di stili, tag positivi e negativi, sintassi di destinazione."
     },
     {
@@ -37,17 +37,8 @@
       "url": "https://ndivia.github.io/endy-image-studio-data/",
       "source": "https://github.com/ndivia/endy-image-studio-data/blob/endy-vision-studio/index.html",
       "revision": "62649a05c411f6577ec4b221d3c3e83baf9ba23e",
-      "state": "Sorgente verificato · 0.2",
-      "summary": "Reverse prompting tramite Vision Bridge; analisi dipendente dal provider."
-    },
-    {
-      "id": "outfit",
-      "name": "Outfit Studio",
-      "url": null,
-      "source": null,
-      "revision": null,
-      "state": "Previsto · sorgente non verificato",
-      "summary": "Abbigliamento, accessori, materiali, equipaggiamento. Nessuna pagina confermata."
+      "state": "Sorgente storico verificato 06/12 · 0.2",
+      "summary": "Reverse prompting testuale tramite Vision Bridge. Nessuna Card; output per il Free Prompt Editor."
     },
     {
       "id": "image",
@@ -56,7 +47,7 @@
       "source": null,
       "revision": null,
       "state": "Generatore centrale · sorgente corrente non acquisito",
-      "summary": "Coordinamento e generazione immagini; integrazioni modulari previste, non confermate."
+      "summary": "Generatore centrale; nella 2.0 gestirà slot, associazione dei soggetti, assemblaggio e Free Prompt Editor. Sorgente corrente non acquisito."
     }
   ],
   "cards": [
@@ -70,14 +61,15 @@
         "paesaggio",
         "scena",
         "composizione",
-        "posa",
-        "pose",
         "landscape",
         "scene",
         "composition",
-        "panorama"
+        "panorama",
+        "azioni narrative",
+        "numero soggetti",
+        "visual director"
       ],
-      "answer": "Per costruire la scena usa Idea Studio. Il sorgente mostra Generate idea, tipo di soggetto, mondo/genere, complessità e seed. Per un'identità canonica usa Character Studio.",
+      "answer": "Idea Studio definisce scena, ambiente, composizione, ruoli e numero dei soggetti, azioni narrative e direzione visiva. Character definisce identità e pose di presentazione. I contributi sono separati secondo Master Architecture 1.1.",
       "kind": "route"
     },
     {
@@ -208,7 +200,7 @@
         "image analysis",
         "reverse prompt"
       ],
-      "answer": "Vision Studio presenta Source image, Output length, Prompt syntax e Analyze image. L'analisi necessita di un Vision Bridge funzionante; 3ND-RY non analizza immagini.",
+      "answer": "Vision Studio analizza immagini e restituisce testo per il Free Prompt Editor. Mantiene il proprio Vision Bridge; non produce Card e non alimenta automaticamente gli editor. L'analisi richiede il provider; 3ND-RY non analizza immagini.",
       "kind": "route"
     },
     {
@@ -229,8 +221,8 @@
     },
     {
       "id": "outfit-route",
-      "tool": "outfit",
-      "title": "Abbigliamento e accessori",
+      "tool": "character",
+      "title": "Outfit in Character Studio",
       "aliases": [
         "outfit studio",
         "abbigliamento",
@@ -240,8 +232,8 @@
         "clothing",
         "scarpe"
       ],
-      "answer": "Outfit Studio è previsto come sede specialistica dell'abbigliamento. Nella UI verificata di Character Studio esiste già Outfit + accessories. Per ora consulta Character Studio; nessuna pagina Outfit autonoma verificata.",
-      "kind": "overlap"
+      "answer": "Outfit è un componente interno di Character Studio, non uno Studio autonomo. Gestisce abbigliamento, accessori, equipaggiamento, materiali e colori. Idea definisce il ruolo e l'azione narrativa, non i capi.",
+      "kind": "architecture"
     },
     {
       "id": "pose-overlap",
@@ -254,9 +246,13 @@
         "posa idea",
         "pose outfit",
         "sovrapposizione pose",
-        "doppia posa"
+        "doppia posa",
+        "posa",
+        "pose",
+        "espressione",
+        "espressioni"
       ],
-      "answer": "La Master Architecture assegna azione e posa a Idea, ma Character Studio presenta attualmente Pose. Nell'uso autonomo puoi usare quella sezione; nell'assemblaggio futuro va scelto un solo contributo autorevole per la posa.",
+      "answer": "Character gestisce pose di presentazione ed espressioni. Idea gestisce azioni e interazioni narrative, ruoli e collocazione. Image coordina eventuali conflitti senza duplicare i dati.",
       "kind": "overlap"
     },
     {
@@ -271,7 +267,7 @@
         "image generation",
         "prompt finale"
       ],
-      "answer": "Image Studio è il generatore centrale. La Master Architecture prevede contributi distinti, Manual e Modular e ricomposizione del prompt. Il sorgente corrente non è stato acquisito: i controlli modulari non sono confermati.",
+      "answer": "Image Studio rimane il generatore centrale. La 2.0 prevede slot Character, Idea e Style, Subject Binding e assemblaggio. Il Free Prompt Editor funziona anche senza Card. Il sorgente corrente non è stato acquisito: la disponibilità effettiva dei nuovi controlli non è confermata.",
       "kind": "architecture"
     },
     {
@@ -289,7 +285,7 @@
         "apply",
         "customize"
       ],
-      "answer": "Regola progettuale: Family limita le estrazioni; Lock conserva il valore; None omette il contributo; Apply dovrebbe aggiornare solo il modulo interessato. I controlli effettivi dipendono dalla versione dello strumento.",
+      "answer": "Regole progettuali: Family seleziona un ambito, Randomize estrae nella famiglia, Lock conserva il valore, Off / None omette un elemento facoltativo, Apply modifica solo il contributo pertinente e Cancel non applica modifiche. I controlli effettivi dipendono dalla versione.",
       "kind": "architecture"
     },
     {
@@ -323,8 +319,38 @@
         "provider",
         "saracinesca"
       ],
-      "answer": "3ND-RY consulta schede tecniche predefinite, identifica argomenti e propone collegamenti. Non usa IA, non modifica prompt e non accede alla memoria personale di Endy.",
+      "answer": "3ND-RY consulta schede tecniche e propone collegamenti senza IA o memoria personale. Il Companion è un livello facoltativo di assistenza, non un editor creativo. Il collegamento contestuale è in sperimentazione; non modifica direttamente le Card.",
       "kind": "system"
+    },
+    {
+      "id": "card-system",
+      "tool": "image",
+      "title": "Card e prompt libero",
+      "aliases": [
+        "card",
+        "card system",
+        "import card",
+        "export card",
+        "free prompt editor",
+        "prompt libero"
+      ],
+      "answer": "La Card conserva il lavoro nativo di Character, Idea e Style. Ogni editor modifica soltanto la propria sezione e preserva le altre. Il prompt libero resta indipendente; Vision restituisce testo, non Card. L'interazione tra testo libero e slot è ancora da definire.",
+      "kind": "architecture"
+    },
+    {
+      "id": "subject-binding",
+      "tool": "image",
+      "title": "Soggetti e Subject Binding",
+      "aliases": [
+        "subject binding",
+        "zero soggetti",
+        "soggetti multipli",
+        "personaggi non inclusi",
+        "personaggi non appaiono",
+        "perche non vedo i personaggi"
+      ],
+      "answer": "Idea definisce il numero e i ruoli dei soggetti; Image associa i personaggi. Se Idea indica zero soggetti, Character non contribuisce al prompt finale, senza cancellare i personaggi. Un numero non definito non equivale a zero.",
+      "kind": "architecture"
     }
   ]
 }
